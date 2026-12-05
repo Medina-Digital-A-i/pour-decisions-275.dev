@@ -8,6 +8,9 @@
     "order_url": "https://pourdecisionsjuicebar.cloveronline.com",
     "hours": "Wed–Fri 8 AM – 8 PM",
     "open": "08:00",
+    "open_by_day": {
+      "6": "10:30"
+    },
     "close": "17:00",
     "close_by_day": {
       "3": "20:00",
@@ -15,7 +18,7 @@
       "5": "20:00"
     },
     "phone": "(838) 261-9233",
-    "days": "Mon, Tue, Sat 8 AM – 5 PM · Closed Sunday",
+    "days": "Mon & Tue 8 AM – 5 PM · Sat 10:30 AM – 5 PM · Closed Sunday",
     "closed_days": [
       0
     ]
