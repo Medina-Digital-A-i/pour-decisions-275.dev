@@ -461,6 +461,18 @@
 
           <sc-if value="{{ softOpen }}" hint-placeholder-val="{{ true }}"><div role="status" style="margin:16px 16px 0;padding:13px 15px;border-radius:16px;background:linear-gradient(135deg,#FF8A00,#FFB800);color:#16302D;display:flex;gap:12px;align-items:center;box-shadow:0 10px 24px rgba(255,138,0,.28);"><span style="flex:0 0 auto;font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:10px;line-height:1;letter-spacing:.18em;text-transform:uppercase;background:#16302D;color:#FFB800;padding:7px 9px;border-radius:99px;">Soft opening</span><span style="font-size:13.5px;line-height:1.4;font-weight:600;"><b>Drinks only right now</b> — juices, smoothies, wellness shots &amp; protein blends. <b>Food menu coming soon.</b></span></div></sc-if>
           <!-- categories (photo tiles) -->
+          <!-- Build your own pack -->
+          <div class="hm-sec">
+            <div onClick="{{ goPackages }}" class="tap hm-promo hm-band"><img class="bg" src="assets/photos/real/juice-bottles-fridge.jpg" alt="" loading="lazy">
+              <div>
+                <div class="hm-kicker" style="color:#FFBE66">JUICE PACKS · CLEANSES</div>
+                <div class="hm-promo-title">Stock up on cold-pressed. Six Pack $50 · 1-day cleanse $45 · 5-Day Cleanse $185.</div>
+                <div class="hm-promo-sub">Mix any juices and shots · 4+ items 5% off · 6+ 12% · 12+ 17% · 24+ 22% off</div>
+              </div>
+              <span class="hm-pill">Build your pack →</span>
+            </div>
+          </div>
+
           <div class="hm-sec">
             <div class="hm-sec-head">
               <h2 class="hm-h2">What are you pouring?</h2>
@@ -569,18 +581,6 @@
                 <div class="hm-pass-r"><span class="hm-pill hm-pill-gold">Join free →</span></div>
               </div>
             </sc-if>
-          </div>
-
-          <!-- Build your own pack -->
-          <div class="hm-sec">
-            <div onClick="{{ goPackages }}" class="tap hm-promo hm-band"><img class="bg" src="assets/photos/pack-band.jpg" alt="" loading="lazy">
-              <div>
-                <div class="hm-kicker" style="color:#FFBE66">BUILD YOUR OWN PACK</div>
-                <div class="hm-promo-title">Pick your juices and shots. The bigger the pack, the less you pay.</div>
-                <div class="hm-promo-sub">4+ items 5% off · 6+ 12% · 12+ 17% · 24+ 22% off</div>
-              </div>
-              <span class="hm-pill">Start a pack →</span>
-            </div>
           </div>
 
           <!-- Office, school & crew lunch -->

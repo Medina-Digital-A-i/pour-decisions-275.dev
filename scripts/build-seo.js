@@ -144,6 +144,8 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(32px,6vw,4
 .btn-alt{background:#fff;color:var(--blue);border:2px solid var(--line)}
 section{padding:26px 0 6px;border-bottom:1px solid var(--line)}
 section:last-of-type{border-bottom:0}
+section.feature{background:#FFF6E6;border:2px solid #F09028;border-radius:18px;padding:22px 18px 10px;margin:18px 0}
+.jump{margin:14px 0 0;font-weight:800}.jump a{color:#156490}
 h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;color:var(--blue);margin:0 0 4px}
 .note{color:var(--muted);font-size:14px;margin:0 0 14px;font-weight:600}
 .items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -204,10 +206,14 @@ for (const c of M.categories) {
       offers: p.offers.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price.toFixed(2), priceCurrency: 'USD' })) };
   }) });
 }
-// Juice packs & cleanses
-menuSections.push(`<section id="packs"><h2>${esc(M.packages.title)} &amp; cleanses</h2><p class="note">${esc(M.packages.note)}</p><ul class="items">${M.packages.items.map((p) =>
+// Juice packs & cleanses: placed right after the juices, featured
+const juiceIdx = menuSections.findIndex((x) => x.startsWith('<section id="juices"'));
+menuSections.splice(juiceIdx + 1, 0, `<section id="packs" class="feature"><h2>${esc(M.packages.title)} &amp; cleanses</h2><p class="note">${esc(M.packages.note)}</p><ul class="items">${M.packages.items.map((p) =>
   `<li class="item"><h3>${esc(p.name)}<span>${money(p.price)}</span></h3><p>${esc(p.desc)}</p>${p.save ? `<div class="tag">${esc(p.save)}</div>` : ''}</li>`).join('')}</ul></section>`);
 menuSchemaSections.push({ '@type': 'MenuSection', name: 'Juice packs and cleanses', hasMenuItem: M.packages.items.map((p) => ({ '@type': 'MenuItem', name: p.name, description: p.desc, offers: { '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: 'USD' } })) });
+// Lead the menu page with juices and packs (the push)
+{ const lead = ['juices', 'packs'].map((k) => menuSections.findIndex((x) => x.startsWith(`<section id="${k}"`))).filter((i) => i >= 0);
+  const front = lead.map((i) => menuSections[i]); for (const i of lead.sort((a, b) => b - a)) menuSections.splice(i, 1); menuSections.unshift(...front); }
 // Office
 const off = M.packages.office;
 if (off) {
@@ -224,7 +230,7 @@ fs.writeFileSync(path.join(out, 'menu.html'), page({
   schema: menuSchema,
   body: `<div class="hero"><p class="eyebrow">Menu · Albany, NY</p><h1>Juice, smoothies and real food.</h1>
 <p class="lede">${juice.items.length} cold-pressed juices, ${smoothie.items.length} smoothies, ${shot.items.length} wellness shots, protein &amp; oats, salads, wraps and rice bowls. Pressed and blended at ${STREET}. Order ahead for pickup or get delivery on ${Object.keys(DELIVERY).join(', ')}.</p>
-${ctas}</div>
+${ctas}<p class="jump"><a href="#packs">Juice packs &amp; cleanses</a> · <a href="#juices">Cold-pressed juices</a> · <a href="#smoothies">Smoothies</a></p></div>
 ${menuSections.join('\n')}`,
 }));
 

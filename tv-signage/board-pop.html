@@ -56,6 +56,7 @@ html,body{margin:0;height:100%;background:#0d1b1a;overflow:hidden}
 /* compact strip for shots / packs */
 .strip{display:flex;gap:16px;margin-top:14px}
 .box{flex:1;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 10px 26px rgba(20,97,93,.10);opacity:0}
+.box.feat{border:3px solid var(--gold);background:#FFF8EC}.box.feat h4{font-size:36px}
 .box.on{animation:pop .6s cubic-bezier(.2,1.5,.4,1) forwards}
 .box h4{margin:0 0 6px;font-family:Fraunces,serif;font-weight:800;font-size:34px;color:var(--deep);line-height:1}
 .box h4 small{font-family:Manrope;font-size:20px;color:var(--gold);margin-left:12px}
@@ -126,9 +127,10 @@ function section(key,opts={}){
   return `<div class="sec"><div class="sech"><div class="cat">${c.title}</div><div class="note">${note}</div></div><div class="list ${opts.one?'one':''}">${c.items.map((it,i)=>row(c,it,i)).join('')}</div>${opts.after||''}</div>`;
 }
 function shotsBox(){ const c=cat('shots'); return `<div class="box"><h4>${c.title}<small>${c.note}</small></h4>${c.items.map(it=>`<div class="ln">${I.shot(COLORS[it.id])}${it.name}<span>${it.ingredients.join(', ')}</span><b>${money(MENU.sizes.shot[0].price)}</b></div>`).join('')}</div>`; }
+function packsFeature(){ const want=['Six Pack','Day Off','Long Weekend','5-Day Cleanse']; const items=want.map(n=>MENU.packages.items.find(p=>p.name===n)).filter(Boolean); return `<div class="strip"><div class="box feat"><h4>Juice Packs<small>stock up &amp; save</small></h4>${items.map(it=>`<div class="ln">${I.pack()}${it.name}<span>${it.desc}</span><b>${money(it.price)}</b></div>`).join('')}</div></div>`; }
 function packsBox(){ const p=MENU.packages; return `<div class="box"><h4>${p.title}<small>mix &amp; match</small></h4>${p.items.map(it=>`<div class="ln">${I.pack()}${it.name}<span>${it.desc}</span><b>${money(it.price)}</b></div>`).join('')}</div>`; }
 const BOARDS={
- left:{tag:'Pick your pour.',pills:'smoothie',screens:[{cols:'2fr 1fr',html:()=>section('smoothies')+section('protein-oats',{one:true})}],
+ left:{tag:'Pick your pour.',pills:'smoothie',screens:[{cols:'2fr 1fr',html:()=>section('smoothies')+section('protein-oats',{one:true,after:packsFeature()})}],
    ticker:['Ask about our <b>daily specials</b>','<b>Build your own</b> — pick up to 4, same price as the menu','Make any smoothie a meal — oats + protein <b>+$3</b>','Add-ins from <b>+$1</b> · protein · sea moss · collagen · espresso']},
  right:{tag:'Pressed fresh daily.',pills:'juice',screens:[
    {cols:'1.5fr 1fr',html:()=>section('juices')+`<div class="sec"><div class="strip" style="flex-direction:column;margin-top:0">${shotsBox()}${packsBox()}</div></div>`,pills:'juice'},
@@ -138,6 +140,8 @@ const BOARDS={
    ticker:['Ask about our <b>daily specials</b>','Add protein — chicken <b>+$5</b> · tuna <b>+$4</b> · salmon <b>+$7</b>','Any wrap or panini + 16 oz smoothie <b>$17</b>']}
 };
 const cfg=BOARDS[BOARD]||BOARDS.left;
+// promote juice packs in the ticker (prices from menu.json)
+(function(){ const pk=['Six Pack','Day Off','Immune Week','The Case','5-Day Cleanse','Long Weekend'].map(n=>MENU.packages.items.find(p=>p.name===n)).filter(Boolean).map(p=>`<b>${p.name}</b> — ${p.desc} <b>${money(p.price)}</b>${p.save?' · '+p.save:''}`); const out=[]; const t=cfg.ticker; const n=Math.max(t.length,pk.length); for(let i=0;i<n;i++){ if(t[i]) out.push(t[i]); if(pk[i]) out.push(pk[i]); } cfg.ticker=out; })();
 const HOLD=20000;
 const $=s=>document.querySelector(s);
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
