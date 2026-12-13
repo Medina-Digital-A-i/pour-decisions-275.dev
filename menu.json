@@ -104,6 +104,7 @@
         },
         {
           "id": "green-light",
+          "photo": "assets/photos/real/smoothie-cup-table.jpg",
           "name": "Green Light",
           "ingredients": [
             "spinach",
@@ -144,6 +145,7 @@
         },
         {
           "id": "last-call",
+          "photo": "assets/photos/real/pitaya-smoothies.jpg",
           "name": "Last Call",
           "ingredients": [
             "pitaya",
@@ -295,6 +297,7 @@
         },
         {
           "id": "green-room",
+          "photo": "assets/photos/real/smoothie-cup-hand.jpg",
           "name": "Green Room",
           "ingredients": [
             "oats",
@@ -332,6 +335,7 @@
       "items": [
         {
           "id": "innerg-elevator",
+          "photo": "assets/photos/real/juice-bottle-carrot.jpg",
           "name": "InnerG Elevator",
           "ingredients": [
             "orange",
@@ -344,6 +348,7 @@
         },
         {
           "id": "sober-up",
+          "photo": "assets/photos/real/juice-bottle-green.jpg",
           "name": "Sober Up",
           "ingredients": [
             "apple",
@@ -372,6 +377,7 @@
         },
         {
           "id": "red-eye",
+          "photo": "assets/photos/real/beet-juice-bottle.jpg",
           "name": "Red Eye",
           "ingredients": [
             "beet",
@@ -431,6 +437,7 @@
         },
         {
           "id": "on-the-rocks",
+          "photo": "assets/photos/real/juice-bottle-watermelon.jpg",
           "name": "On the Rocks",
           "ingredients": [
             "watermelon",
@@ -829,8 +836,7 @@
           "ingredients": [
             "any of our cold-pressed juices, bottled and capped"
           ],
-          "price": 8,
-          "photo": "assets/photos/real/juice-bottle-green.jpg"
+          "price": 8
         },
         {
           "id": "sea-moss-bottle",

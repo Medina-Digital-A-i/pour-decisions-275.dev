@@ -6,6 +6,4 @@ Live photos:
   assets/photos/cat-*.jpg      menu category banners
   assets/photos/space-*.jpg, hero-alt.jpg, pack-band.jpg, ingredients.jpg
 
-Unused stock files still in this folder (Pexels, free license, not referenced by any page):
-  hero.jpg bar.jpg pass.jpg hand.jpg watermelon.jpg mango.jpg beet.jpg citrus.jpg packs.jpg
-  events.jpg events-alt.jpg — safe to delete.
+No stock photos. The old Pexels files were deleted Dec 13, 2026.
