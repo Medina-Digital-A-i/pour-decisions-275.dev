@@ -43,6 +43,8 @@ html,body{margin:0;height:100%;background:#0d1b1a;overflow:hidden}
 .tile{position:absolute;left:10px;top:0;bottom:0;width:88px;display:grid;place-items:center}
 .tile svg{width:72px;height:72px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.14));transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
 .row.spot .tile svg{transform:scale(1.28) rotate(-6deg)}
+.tile img.ph{width:80px;height:80px;object-fit:cover;border-radius:18px;box-shadow:0 8px 16px rgba(20,97,93,.22);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.row.spot .tile img.ph{transform:scale(1.22) rotate(-4deg)}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .nm{font-family:Fraunces,serif;font-weight:800;font-size:34px;line-height:1;color:var(--ink);white-space:nowrap}
 .ing{font-size:21px;color:var(--muted);font-weight:600;line-height:1.25;white-space:normal}
@@ -108,7 +110,7 @@ const KIND={'smoothies':'smoothie','protein-oats':'smoothie','juices':'juice','s
 const FOODICON={'shrimp-burrito':'burrito','salmon-burrito':'burrito','pesto-panini':'panini','chipotle-panini':'panini','veggie-panini':'panini','acai-bowl':'bowl','fruit-bowl':'bowl','oatmeal':'bowl','overnight-oats':'bowl','soup':'soup','avocado-toast':'toast'};
 const PROT={chicken:'chicken',salmon:'salmon',tuna:'tuna',shrimp:'salmon'};
 const cat=k=>MENU.categories.find(c=>c.key===k);
-function icon(c,it){ const k = FOODICON[it.id] || KIND[c.key] || (c.key==='wraps-paninis'?'wrap':'bowl'); return I[k](COLORS[it.id]||'#29B7AF'); }
+function icon(c,it){ if(it.photo) return `<img class="ph" src="../${it.photo}" alt="">`; const k = FOODICON[it.id] || KIND[c.key] || (c.key==='wraps-paninis'?'wrap':'bowl'); return I[k](COLORS[it.id]||'#29B7AF'); }
 function chip(label,price,j,prot){ const ic=prot&&PROT[prot]?I[PROT[prot]]():''; return `<div class="pr ${j%2?'pr2':''}">${ic}${money(price)}${label?`<small>${label}</small>`:''}</div>`; }
 function row(c,it,i){
   const sz=MENU.sizes[it.size]||[]; let chips='';
