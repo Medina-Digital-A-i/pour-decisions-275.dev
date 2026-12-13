@@ -99,7 +99,8 @@
             "orange juice"
           ],
           "tag": "tropical",
-          "size": "smoothie"
+          "size": "smoothie",
+          "photo": "assets/photos/real/smoothie-happy-hour.jpg"
         },
         {
           "id": "green-light",
@@ -126,7 +127,8 @@
             "almond milk"
           ],
           "tag": "antioxidant",
-          "size": "smoothie"
+          "size": "smoothie",
+          "photo": "assets/photos/real/smoothie-nightcap.jpg"
         },
         {
           "id": "designated-driver",
@@ -189,7 +191,8 @@
             "oat milk"
           ],
           "tag": "PB&J",
-          "size": "smoothie_protein"
+          "size": "smoothie_protein",
+          "photo": "assets/photos/real/smoothie-open-tab.jpg"
         },
         {
           "id": "morning-shift",
@@ -785,7 +788,7 @@
             "garlic sauce"
           ],
           "price": 13.5,
-          "photo": "assets/photos/menu/grilled-chicken-rice-bowl.jpg"
+          "photo": "assets/photos/real/chicken-bowl-black-beans.jpg"
         },
         {
           "id": "shrimp-rice-bowl",
@@ -811,7 +814,7 @@
             "garlic sauce"
           ],
           "price": 16.5,
-          "photo": "assets/photos/menu/salmon-rice-bowl.jpg"
+          "photo": "assets/photos/real/salmon-rice-bowl-yellow-rice.jpg"
         }
       ]
     },
@@ -827,7 +830,7 @@
             "any of our cold-pressed juices, bottled and capped"
           ],
           "price": 8,
-          "photo": "assets/photos/menu/pressed-juice-bottle.jpg"
+          "photo": "assets/photos/real/juice-bottle-green.jpg"
         },
         {
           "id": "sea-moss-bottle",

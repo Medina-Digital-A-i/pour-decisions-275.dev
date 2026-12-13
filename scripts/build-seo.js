@@ -153,6 +153,8 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:26px;color:var(-
 .item h3 span{color:var(--teal);white-space:nowrap;margin-left:auto}
 @media(max-width:480px){.item h3 span{margin-left:0;flex-basis:100%;font-size:15px}}
 .item p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.item.has-photo{padding-top:0;overflow:hidden}
+.item.has-photo img{display:block;width:calc(100% + 32px);margin:0 -16px 12px;aspect-ratio:4/3;height:auto;object-fit:cover}
 .tag{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-top:6px}
 .faq h2{font-size:22px;margin-top:4px}
 .faq p{margin:8px 0 14px;max-width:68ch}
@@ -194,11 +196,11 @@ for (const c of M.categories) {
   if (!items.length) continue;
   menuSections.push(`<section id="${c.key}"><h2>${esc(c.title)}</h2>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}<ul class="items">${items.map((it) => {
     const p = itemPrice(it);
-    return `<li class="item"><h3>${esc(it.name)}<span>${esc(p.label)}</span></h3>${it.ingredients && it.ingredients.length ? `<p>${esc(list(it.ingredients))}</p>` : ''}${it.tag ? `<div class="tag">${esc(it.tag)}</div>` : ''}</li>`;
+    return `<li class="item${it.photo ? ' has-photo' : ''}">${it.photo ? `<img src="/${esc(it.photo)}" alt="${esc(it.name)} at Pour Decisions Juice Bar, Albany" width="1080" height="1350" loading="lazy">` : ''}<h3>${esc(it.name)}<span>${esc(p.label)}</span></h3>${it.ingredients && it.ingredients.length ? `<p>${esc(list(it.ingredients))}</p>` : ''}${it.tag ? `<div class="tag">${esc(it.tag)}</div>` : ''}</li>`;
   }).join('')}</ul></section>`);
   menuSchemaSections.push({ '@type': 'MenuSection', name: c.title, description: c.note || undefined, hasMenuItem: items.map((it) => {
     const p = itemPrice(it);
-    return { '@type': 'MenuItem', name: it.name, description: it.ingredients ? list(it.ingredients) : undefined,
+    return { '@type': 'MenuItem', name: it.name, description: it.ingredients ? list(it.ingredients) : undefined, image: it.photo ? SITE + '/' + it.photo : undefined,
       offers: p.offers.map((o) => ({ '@type': 'Offer', name: o.name, price: o.price.toFixed(2), priceCurrency: 'USD' })) };
   }) });
 }
