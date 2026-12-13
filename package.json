@@ -4,7 +4,7 @@
   "description": "Pour Decisions juice bar — static PWA on Netlify. menu.json is the source of truth. Functions in netlify/functions use Netlify Blobs for member accounts, spins, and analytics.",
   "scripts": {
     "check": "node scripts/check-menu.js",
-    "build": "node scripts/check-menu.js && node scripts/build-site.js",
+    "build": "node scripts/check-menu.js && node scripts/build-site.js && node scripts/build-seo.js",
     "dev": "npx netlify dev"
   },
   "dependencies": {

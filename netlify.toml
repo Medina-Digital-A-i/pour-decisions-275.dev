@@ -3,7 +3,7 @@
 # If menu.json is broken the build fails and the LIVE SITE KEEPS ITS PREVIOUS VERSION.
 [build]
   publish = "dist"
-  command = "node scripts/check-menu.js && node scripts/build-site.js"
+  command = "node scripts/check-menu.js && node scripts/build-site.js && node scripts/build-seo.js"
 
 [build.environment]
   NODE_VERSION = "20"

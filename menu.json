@@ -99,10 +99,12 @@
             "orange juice"
           ],
           "tag": "tropical",
-          "size": "smoothie"
+          "size": "smoothie",
+          "photo": "assets/photos/real/smoothie-happy-hour.jpg"
         },
         {
           "id": "green-light",
+          "photo": "assets/photos/real/smoothie-cup-table.jpg",
           "name": "Green Light",
           "ingredients": [
             "spinach",
@@ -126,7 +128,8 @@
             "almond milk"
           ],
           "tag": "antioxidant",
-          "size": "smoothie"
+          "size": "smoothie",
+          "photo": "assets/photos/real/smoothie-nightcap.jpg"
         },
         {
           "id": "designated-driver",
@@ -142,6 +145,7 @@
         },
         {
           "id": "last-call",
+          "photo": "assets/photos/real/pitaya-smoothies.jpg",
           "name": "Last Call",
           "ingredients": [
             "pitaya",
@@ -189,7 +193,8 @@
             "oat milk"
           ],
           "tag": "PB&J",
-          "size": "smoothie_protein"
+          "size": "smoothie_protein",
+          "photo": "assets/photos/real/smoothie-open-tab.jpg"
         },
         {
           "id": "morning-shift",
@@ -292,6 +297,7 @@
         },
         {
           "id": "green-room",
+          "photo": "assets/photos/real/smoothie-cup-hand.jpg",
           "name": "Green Room",
           "ingredients": [
             "oats",
@@ -329,6 +335,7 @@
       "items": [
         {
           "id": "innerg-elevator",
+          "photo": "assets/photos/real/juice-bottle-carrot.jpg",
           "name": "InnerG Elevator",
           "ingredients": [
             "orange",
@@ -341,6 +348,7 @@
         },
         {
           "id": "sober-up",
+          "photo": "assets/photos/real/juice-bottle-green.jpg",
           "name": "Sober Up",
           "ingredients": [
             "apple",
@@ -369,6 +377,7 @@
         },
         {
           "id": "red-eye",
+          "photo": "assets/photos/real/beet-juice-bottle.jpg",
           "name": "Red Eye",
           "ingredients": [
             "beet",
@@ -428,6 +437,7 @@
         },
         {
           "id": "on-the-rocks",
+          "photo": "assets/photos/real/juice-bottle-watermelon.jpg",
           "name": "On the Rocks",
           "ingredients": [
             "watermelon",
@@ -785,7 +795,7 @@
             "garlic sauce"
           ],
           "price": 13.5,
-          "photo": "assets/photos/menu/grilled-chicken-rice-bowl.jpg"
+          "photo": "assets/photos/real/chicken-bowl-black-beans.jpg"
         },
         {
           "id": "shrimp-rice-bowl",
@@ -811,7 +821,7 @@
             "garlic sauce"
           ],
           "price": 16.5,
-          "photo": "assets/photos/menu/salmon-rice-bowl.jpg"
+          "photo": "assets/photos/real/salmon-rice-bowl-yellow-rice.jpg"
         }
       ]
     },
@@ -826,8 +836,7 @@
           "ingredients": [
             "any of our cold-pressed juices, bottled and capped"
           ],
-          "price": 8,
-          "photo": "assets/photos/menu/pressed-juice-bottle.jpg"
+          "price": 8
         },
         {
           "id": "sea-moss-bottle",
