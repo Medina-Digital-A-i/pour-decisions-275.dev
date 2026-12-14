@@ -87,7 +87,7 @@ export function shopKnowledge(menu = {}) {
   out.push(`REWARDS (free account required)
 - Pour Points: ${r.points_per_dollar || 1} point per $1 on paid orders, in the shop (give your phone number at the register) or in the app; same balance either way. Redeem: ${(r.catalog || []).map((c) => `${c.title} (${c.cost} pts)`).join(', ') || 'rewards in the app'}.
 - There is no Pour Pass, stamp card or monthly membership; never offer one.
-- One free prize-wheel spin every month (Spin on the home screen). Prizes: ${(menu.wheel || []).filter((w) => w.id !== 'try-again' && !/not this time/i.test(w.label || '')).map((w) => w.label).join(', ')}.
+- There is no prize wheel or monthly spin anymore.
 - Points land once the order is paid.`);
 
   if (Array.isArray(menu.ingredients) && menu.ingredients.length) {

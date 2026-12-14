@@ -179,6 +179,7 @@ export default async (req) => {
     return json({ member: pub(m) });
   }
   if (path === 'spin' && req.method === 'POST') {
+    return json({ error: 'The prize wheel is retired. Rewards are Pour Points now.', code: 'NO_WHEEL' }, 410);
     const now = monthKey();
     if ((m.lastSpinMonth || '') === now) {
       const next = new Date(); next.setUTCMonth(next.getUTCMonth() + 1, 1);
