@@ -53,7 +53,7 @@ const sz = (k) => M.sizes[k] || [];
 const sizeLine = (k) => sz(k).map((s) => `${s.oz} oz ${money(s.price)}`).join(' / ');
 const pkg = (n) => M.packages.items.find((p) => p.name === n);
 const allFoodPrices = () => {
-  const v = []; for (const k of ['salads', 'wraps-paninis', 'bowls-breakfast']) for (const it of cat(k).items) {
+  const v = []; for (const k of ['salads', 'wraps-paninis', 'bowls-breakfast', 'patties']) for (const it of cat(k).items) {
     if (it.hidden) continue; if (it.price != null) v.push(it.price); if (it.prices) v.push(...Object.values(it.prices));
   } return v;
 };
