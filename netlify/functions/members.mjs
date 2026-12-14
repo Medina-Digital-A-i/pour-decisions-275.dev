@@ -61,25 +61,25 @@ async function loadWheel(req) {
   if (Array.isArray(menu.wheel) && menu.wheel.length) return menu.wheel;
   return [{ id: 'try-again', label: 'Not this time', weight: 1 }];
 }
-export const DEFAULT_REWARDS = { points_per_dollar: 10, pours_for_free: 9, free_pour_label: 'Free 16 oz juice or smoothie (Pour Pass)', catalog: [] };
+export const DEFAULT_REWARDS = { points_per_dollar: 1, catalog: [] };
 export const rewardRules = (menu) => ({ ...DEFAULT_REWARDS, ...((menu && menu.rewards) || {}) });
 export const makeCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; };
-// Marks an order paid and awards points + Pour Pass stamps. Idempotent: a paid order stays paid.
+// Marks an order paid and awards Pour Points (stamps only if menu.json rewards.pours_for_free is set). Idempotent: a paid order stays paid.
 export function settleOrder(m, order, rules, status) {
   const prev = order.status || 'unpaid';
   if (status === 'paid' && prev !== 'paid') {
-    const pts = Math.round((order.total || 0) * (rules.points_per_dollar || 0));
+    const pts = Math.floor((order.total || 0) * (rules.points_per_dollar || 0));
     order.points = pts; order.status = 'paid'; order.paidAt = new Date().toISOString();
     m.points = (m.points || 0) + pts;
     let filled = (m.filled || 0) + (order.pours || 0);
-    const need = rules.pours_for_free || 9;
-    while (filled >= need) {
+    const need = rules.pours_for_free || 0; // 0 = stamp card off (Dec 2026: points only)
+    while (need > 0 && filled >= need) {
       filled -= need;
       m.prizes = [{ id: Date.now() + Math.floor(Math.random() * 1000), code: makeCode(), label: rules.free_pour_label, itemId: '', wonDate: new Date().toISOString().slice(0, 10), expires: new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10), claimed: false, source: 'pour-pass' }, ...(m.prizes || [])];
     }
     m.filled = filled;
   } else if (status !== 'paid' && prev === 'paid') {
-    // undo: take the points back; stamps come back down (never below 0); an already-issued free pour stays
+    // undo: take the points back; stamps (if on) come back down
     m.points = Math.max(0, (m.points || 0) - (order.points || 0));
     m.filled = Math.max(0, (m.filled || 0) - (order.pours || 0));
     order.points = 0; order.status = status; delete order.paidAt;
@@ -119,7 +119,7 @@ export default async (req) => {
     await pushMember(m, st).catch((e) => console.error('[clover] push member', e.message)); // so the register can find them by phone
     notifyOwners({
       origin: url.origin,
-      subject: `New Pour Pass member: ${name}`,
+      subject: `New Pour Points member: ${name}`,
       text: `${name} just created an account.\n\nEmail: ${email}\nPhone: ${m.phone || '—'}\nDeals opt-in: ${m.marketing ? 'yes' : 'no'}\nBirthday: ${m.birthday || '—'}\nWhen: ${new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })}\n\nOwner dashboard: ${process.env.URL || ''}/admin.html`,
     }).catch(() => {});
     return session(st, m);
@@ -152,7 +152,7 @@ export default async (req) => {
     const total = Math.round(Math.max(0, Math.min(1000, +body.total || 0)) * 100) / 100;
     const pours = items.reduce((a, i) => a + (i.drink ? i.qty : 0), 0);
     const rules = rewardRules(await loadMenu(req));
-    // Recorded, not rewarded yet: points + Pour Pass stamps land when staff marks it paid (dashboard) or Clover confirms.
+    // Recorded, not rewarded yet: points land when staff marks it paid (dashboard) or Clover confirms.
     const via = body.via === 'clover-online' ? 'clover-online' : 'site';
     const order = { id: Date.now(), date: new Date().toISOString().slice(0, 10), items, total, pours, points: 0, pending: Math.round(total * (rules.points_per_dollar || 0)), status: 'unpaid', via };
     m.orders = [order, ...(m.orders || [])].slice(0, 100);

@@ -880,20 +880,6 @@
       ]
     }
   ],
-  "memberships": [
-    {
-      "name": "Pour Pass Gold",
-      "price": 75,
-      "per": "month",
-      "note": "10 juices or smoothies + 20% off everything else"
-    },
-    {
-      "name": "Pour Pass Platinum",
-      "price": 130,
-      "per": "month",
-      "note": "20 juices or smoothies + 30% off everything else"
-    }
-  ],
   "packages": {
     "title": "Juice Packs",
     "note": "Mix juices and shots, any combo. The bigger the pack, the bigger the discount. Cleanses come two ways: The Classic (InnerG Elevator, Sober Up, Ase, Hair of the Dog, Skinny Dip, Clean Slate) or Green Reset, low sugar (2 Clean Slate, 2 Sober Up, Skinny Dip, Ase). Day Off and Immune Week same day if you order by 10 AM; Long Weekend and 5-Day order by 2 PM for next-morning pickup.",
@@ -1733,29 +1719,12 @@
     }
   ],
   "rewards": {
-    "points_per_dollar": 10,
-    "pours_for_free": 9,
-    "free_pour_label": "Free 16 oz juice or smoothie (Pour Pass)",
+    "points_per_dollar": 1,
     "catalog": [
       {
-        "id": "size-up",
-        "title": "Free size upgrade (16 → 24 oz)",
-        "cost": 200
-      },
-      {
-        "id": "smoothie-3",
-        "title": "$3 off any smoothie",
-        "cost": 300
-      },
-      {
-        "id": "free-shot",
-        "title": "Free wellness shot",
-        "cost": 450
-      },
-      {
-        "id": "free-pour",
-        "title": "Free 16 oz juice or smoothie",
-        "cost": 950
+        "id": "free-smoothie",
+        "title": "Free 16 oz smoothie",
+        "cost": 100
       }
     ]
   },

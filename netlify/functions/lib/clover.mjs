@@ -1,8 +1,8 @@
-// Clover <-> Pour Pass bridge. Off until CLOVER_API_TOKEN + CLOVER_MERCHANT_ID are set (Netlify env vars).
+// Clover <-> Pour Points bridge. Off until CLOVER_API_TOKEN + CLOVER_MERCHANT_ID are set (Netlify env vars).
 //  - pushMember(): every site member becomes a Clover customer (same email + phone), so the register can
 //    find them by phone and attach them to the sale.
 //  - syncOrders(): paid Clover orders (register, Clover Online, Uber Eats/DoorDash through Clover) that carry a
-//    customer who is a member get recorded on that member and settled -> points + Pour Pass stamps.
+//    customer who is a member get recorded on that member and settled -> Pour Points.
 //    A site "pay at pickup" order from the last 24h with the same total is settled instead of adding a duplicate.
 //    Refunded orders take the points back.
 // Clover API: https://docs.clover.com/dev/reference (orders: total/price in cents, paymentState PAID/REFUNDED/...).
@@ -44,7 +44,7 @@ export async function pushMember(m, st = store()) {
   if (!id) {
     const [first, ...rest] = String(m.name || '').trim().split(/\s+/);
     const c = await cfetch('/customers', { method: 'POST', body: JSON.stringify({
-      firstName: (first || 'Pour Pass').slice(0, 64), lastName: (rest.join(' ') || 'Member').slice(0, 64), marketingAllowed: !!m.marketing,
+      firstName: (first || 'Pour Points').slice(0, 64), lastName: (rest.join(' ') || 'Member').slice(0, 64), marketingAllowed: !!m.marketing,
       emailAddresses: [{ emailAddress: m.email, primaryEmail: true }],
       ...(digits(m.phone).length === 10 ? { phoneNumbers: [{ phoneNumber: m.phone }] } : {}),
     }) });

@@ -3,7 +3,7 @@
 //   GET /api/admin/members?q=          -> member list (search by name/email/phone)
 //   GET /api/admin/member?email=       -> full profile incl. orders + prizes
 //   GET  /api/admin/orders             -> every order request, newest first, + unpaid count
-//   POST /api/admin/order              -> {email, orderId, status:'paid'|'unpaid'|'cancelled'}  (paid = award points + Pour Pass stamps)
+//   POST /api/admin/order              -> {email, orderId, status:'paid'|'unpaid'|'cancelled'}  (paid = award Pour Points)
 //   POST /api/admin/prize              -> {email, prizeId, claimed:true|false}  (staff marks a prize redeemed)
 //   GET  /api/admin/requests           -> event-space + call-back requests (site form and Piña chat), newest first
 //   POST /api/admin/request            -> {id, status:'new'|'contacted'|'confirmed'|'declined', note?}

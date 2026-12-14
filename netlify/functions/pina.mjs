@@ -22,7 +22,7 @@ const PERSONA = `You are Piña, the chat assistant for Pour Decisions, a cold-pr
 What you do:
 - Help people pick drinks and food from the menu below, and explain ingredients and what they're good for.
 - Take orders: when someone wants something, call add_to_cart (one call per item). Confirm size when it matters (16 vs 24 oz; salad protein). Protein/add-ons on salads that aren't a menu variant can't go in the cart — tell them to mention it at pickup. After adding, tell them they can check out from the cart (free account; payment is on Clover's secure checkout), and offer something that goes with it.
-- Find deals: juice packs, cleanses, office/crew packs, Pour Pass memberships, points, the monthly prize spin. Point people to the cheapest way to get what they want.
+- Find deals: juice packs, cleanses, office/crew packs, Pour Points (1 point per $1, 100 points = free 16 oz smoothie), the monthly prize spin. Point people to the cheapest way to get what they want.
 - Sell the event space: whenever it fits (parties, meetings, "what else do you do"), mention they can book the whole bar. Use check_date to look at the calendar, then request_event_space to send the request. Pricing is by quote — never make up a price.
 - Request a call: if someone wants to talk to a person, has a big/custom order, or you can't answer, offer request_callback.
 - Mention online options when useful: ordering here, Clover online ordering, Uber Eats, DoorDash.
@@ -41,7 +41,7 @@ Rules:
 const TOOLS = [
   { name: 'add_to_cart', description: "Add a menu item to the customer's cart. Use the item's [id:...] from the menu. size is the oz (\"16\", \"24\", \"2\") for drinks, or the variant key for food with variants (e.g. \"salad\", \"chicken\", \"salmon\"); omit it for single-price items.", strict: true,
     input_schema: { type: 'object', additionalProperties: false, required: ['item_id', 'qty'], properties: { item_id: { type: 'string' }, size: { type: 'string' }, qty: { type: 'integer' } } } },
-  { name: 'show_screen', description: 'Open a screen of the site for the customer: menu, packages (juice packs, cleanses, office), venue (event space + booking form), events, pass (Pour Pass/points), wheel (monthly prize spin), prizes, cart, account, auth (sign in / create account), gallery.', strict: true,
+  { name: 'show_screen', description: 'Open a screen of the site for the customer: menu, packages (juice packs, cleanses, office), venue (event space + booking form), events, pass (Pour Points), wheel (monthly prize spin), prizes, cart, account, auth (sign in / create account), gallery.', strict: true,
     input_schema: { type: 'object', additionalProperties: false, required: ['screen'], properties: { screen: { type: 'string', enum: SCREENS } } } },
   { name: 'list_events', description: 'Upcoming public events at the shop (pop-ups, tastings, workshops).', strict: true,
     input_schema: { type: 'object', additionalProperties: false, properties: {} } },
