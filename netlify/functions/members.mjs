@@ -25,7 +25,26 @@ const owners = () => String(process.env.OWNER_EMAILS || '').split(/[,\s]+/).map(
 export const isOwner = (email) => owners().includes(norm(email));
 export const store = () => getStore({ name: 'members', consistency: 'strong' });
 
-export const pub = (m) => ({
+// Dec 2026: Pour Points went from 10 pts/$1 to 1 pt/$1 (Migs's OK). Old balances are divided by 10 once,
+// so everyone keeps the same dollar value. Idempotent via m.ptsV2.
+export function migratePoints(m) {
+  if (!m || m.ptsV2) return false;
+  m.points = Math.floor((m.points || 0) / 10);
+  m.filled = 0; m.ptsV2 = true;
+  return true;
+}
+export async function migrateAllPoints(st = store()) {
+  if (await st.get('migration:points-v2')) return { skipped: true };
+  let n = 0, cur;
+  do {
+    const p = await st.list({ prefix: 'member:', cursor: cur });
+    for (const b of p.blobs) { const m = await st.get(b.key, { type: 'json' }); if (m && migratePoints(m)) { await st.setJSON(b.key, m); n++; } }
+    cur = p.cursor;
+  } while (cur);
+  await st.setJSON('migration:points-v2', { at: new Date().toISOString(), migrated: n });
+  return { migrated: n };
+}
+export const pub = (m) => (migratePoints(m), {
   name: m.name, email: m.email, phone: m.phone || '', marketing: !!m.marketing, birthday: m.birthday || '',
   points: m.points || 0, filled: m.filled || 0, orders: m.orders || [], prizes: m.prizes || [],
   lastSpinMonth: m.lastSpinMonth || '', canSpin: (m.lastSpinMonth || '') !== monthKey(),
@@ -50,6 +69,7 @@ export async function auth(req, st) {
   const s = await st.get('session:' + token, { type: 'json' });
   if (!s || s.exp < Date.now()) return null;
   const m = await st.get('member:' + s.email, { type: 'json' });
+  if (m) migratePoints(m);
   return m ? { m, token } : null;
 }
 export async function loadMenu(req) {
@@ -66,6 +86,7 @@ export const rewardRules = (menu) => ({ ...DEFAULT_REWARDS, ...((menu && menu.re
 export const makeCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s; };
 // Marks an order paid and awards Pour Points (stamps only if menu.json rewards.pours_for_free is set). Idempotent: a paid order stays paid.
 export function settleOrder(m, order, rules, status) {
+  migratePoints(m);
   const prev = order.status || 'unpaid';
   if (status === 'paid' && prev !== 'paid') {
     const pts = Math.floor((order.total || 0) * (rules.points_per_dollar || 0));
@@ -114,7 +135,7 @@ export default async (req) => {
     if (!okBirthday(body.birthday)) return json({ error: 'Birthday should look like MM-DD.' }, 400);
     if (await st.get('member:' + email)) return json({ error: 'That email already has an account — sign in instead.' }, 409);
     const salt = randomBytes(16).toString('hex');
-    const m = { name, email, phone: String(body.phone || '').slice(0, 30), marketing: body.marketing !== false, birthday: body.birthday || '', salt, hash: await hash(pw, salt), points: 0, filled: 0, orders: [], prizes: [], created: new Date().toISOString(), fails: 0 };
+    const m = { name, email, phone: String(body.phone || '').slice(0, 30), marketing: body.marketing !== false, birthday: body.birthday || '', salt, hash: await hash(pw, salt), points: 0, filled: 0, ptsV2: true, orders: [], prizes: [], created: new Date().toISOString(), fails: 0 };
     await saveMember(st, m);
     await pushMember(m, st).catch((e) => console.error('[clover] push member', e.message)); // so the register can find them by phone
     notifyOwners({
