@@ -46,7 +46,7 @@ export function shopKnowledge(menu = {}) {
 - Address: ${b.address || '359 Northern Blvd, Albany NY 12204'} (Loudon Plaza). Free parking on site.
 - Hours: ${b.hours || '8 AM – 5 PM'}, ${b.days || 'Mon–Sat · Closed Sunday'}.
 - Phone / text: ${b.phone || '(838) 261-9233'} · Email: ${b.email || 'pourdecisionsalb@gmail.com'} · Instagram @${b.instagram || 'pourdecisions_juicebar'}
-- Ways to order: (1) right here in the app/site — add to cart, then check out (needs a free account; checkout finishes with secure payment on Clover Online Ordering, then pick up; use the same email or phone so it earns points + Pour Pass stamps); (2) Clover online ordering: ${b.order_url || 'https://pourdecisionsjuicebar.cloveronline.com'}; (3) delivery on Uber Eats and DoorDash (links on the home page); (4) walk in.`);
+- Ways to order: (1) right here in the app/site — add to cart, then check out (needs a free account; checkout finishes with secure payment on Clover Online Ordering, then pick up; use the same email or phone so it earns Pour Points); (2) Clover online ordering: ${b.order_url || 'https://pourdecisionsjuicebar.cloveronline.com'}; (3) delivery on Uber Eats and DoorDash (links on the home page); (4) walk in.`);
 
   out.push('MENU (prices are exact — quote them exactly)');
   for (const c of menu.categories || []) {
@@ -85,10 +85,10 @@ export function shopKnowledge(menu = {}) {
   }
   const r = menu.rewards || {};
   out.push(`REWARDS (free account required)
-- Pour Pass: 1 stamp per drink; ${r.pours_for_free || 9} stamps = ${r.free_pour_label || 'a free 16 oz juice or smoothie'}.
-- Points: ${r.points_per_dollar || 10} points per $1 on paid orders. Spend them on: ${(r.catalog || []).map((c) => `${c.title} (${c.cost} pts)`).join(', ') || 'rewards in the app'}.
-- One free prize-wheel spin every month (Spin on the home screen). Prizes: ${(menu.wheel || []).filter((w) => w.id !== 'try-again' && !/not this time/i.test(w.label || '')).map((w) => w.label).join(', ')}.
-- Points and stamps land once the order is paid.`);
+- Pour Points: ${r.points_per_dollar || 1} point per $1 on paid orders, in the shop (give your phone number at the register) or in the app; same balance either way. Redeem: ${(r.catalog || []).map((c) => `${c.title} (${c.cost} pts)`).join(', ') || 'rewards in the app'}.
+- There is no Pour Pass, stamp card or monthly membership; never offer one.
+- There is no prize wheel or monthly spin anymore.
+- Points land once the order is paid.`);
 
   if (Array.isArray(menu.ingredients) && menu.ingredients.length) {
     out.push('INGREDIENT BENEFITS (general wellness info, not medical advice)');

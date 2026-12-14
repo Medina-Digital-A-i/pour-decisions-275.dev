@@ -8,7 +8,7 @@ this repo, and Netlify publishes whatever is on the `main` branch.
 ## Repo layout
 
 ```
-index.html        the whole app (home, menu, cart, Pour Pass, events, event space + packages, Piña chat)
+index.html        the whole app (home, menu, cart, Pour Points rewards, events, event space + packages, Piña chat)
 menu.json         THE MENU — single source of truth for items, prices, sizes, add-ons, cleanses, memberships
 support.js        runtime the app is built on (do not edit)
 sw.js             service worker (offline / install)

@@ -235,7 +235,6 @@ ${menuSections.join('\n')}`,
 }));
 
 // ---------- 3) faq.html ----------
-const pp = M.memberships || [];
 const salads = cat('salads').items.filter((i) => !i.hidden);
 const saladBase = salads.map((s) => s.prices && s.prices.salad).filter((n) => n != null);
 const food = allFoodPrices();
@@ -259,7 +258,7 @@ const faqs = [
   ['Do you cater lunch for offices, hospitals and schools?',
    `Yes. We built office and crew packs for teams around Albany: offices, hospital units, schools, fire, police and EMS. ${box.length ? `Lunch boxes start at ${money(Math.min(...box.map((b) => b.price)))} and come with a cold-pressed juice bottle${off.box_min ? `, minimum ${off.box_min}` : ''}. ` : ''}${(off && off.items || []).slice(0, 3).map((p) => `${p.name} is ${money(p.price)}${p.per ? ' a ' + p.per : ''}`).join('; ')}. Order lunch boxes by 10:30 AM for noon; for 15 or more people, give us 24 hours. We also offer a weekly Office Fridge Drop of cold-pressed bottles. Call or text ${PHONE} to set it up. Anyone with a work badge gets 10% off every day. Everything is made fresh that morning, packed and labeled by name so your team can grab and go.`],
   ['Is there a discount for nurses, teachers and first responders?',
-   `Yes. The Work Badge discount is 10% off every day for hospital staff, teachers, fire, police, EMS, state employees and office workers. Just show any work ID at the counter. It is our way of taking care of the people who keep Albany running. If you come in often, Pour Pass is worth a look too: ${pp.map((p) => `${p.name} is ${money(p.price)} a ${p.per} for ${p.note}`).join(', and ')}. We also have a stamp card, and you can earn rewards when you order through our app. Ask at the counter and we will set you up in under a minute.`],
+   `Yes. The Work Badge discount is 10% off every day for hospital staff, teachers, fire, police, EMS, state employees and office workers. Just show any work ID at the counter. It is our way of taking care of the people who keep Albany running. If you come in often, join Pour Points, our free rewards program: you earn ${(M.rewards && M.rewards.points_per_dollar) || 1} point for every $1, in the shop or in our app, and 100 points gets you a free 16 oz smoothie. Give your phone number at the register so your points count. Ask at the counter and we will set you up in under a minute.`],
   ['What does cold-pressed juice mean?',
    `Cold-pressed juice is made by crushing fruits and vegetables and then pressing the juice out under pressure, instead of spinning them through a fast blade like a regular juicer. It is a slower process with little heat, and the result is a smooth juice with no pulp. At Pour Decisions we press juice fresh every day in the shop and bottle it with a cap, so it is ready to grab from the cooler or order with a pack. Popular picks include InnerG Elevator (orange, carrot, ginger, lemon), Sober Up (a green juice with celery, cucumber and ginger) and Watermelon Lemon. Our cold-pressed juices are ${sizeLine('juice')}, and the bottled grab-and-go juice is ${cat('grab-go').items.find((i) => /juice/i.test(i.name)) ? money(cat('grab-go').items.find((i) => /juice/i.test(i.name)).price) : 'on the menu'}.`],
 ];

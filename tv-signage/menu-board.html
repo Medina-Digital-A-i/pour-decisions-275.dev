@@ -65,7 +65,7 @@ function build(d){
   const sm=C.smoothies, addons=`<div class="box"><h3>Add-ons</h3><p>${sm.addons.map(a=>`${a.name} <b>+${money(a.price)}</b>`).join(' · ')}<br>${sm.byo.name} — ${sm.byo.note}</p></div>`;
   const cl=C.juices, cleanse=`<div class="box"><h3>Cleanses</h3><p>${cl.cleanses.map(c=>`${c.name} <b>${money(c.price)}</b> <span style="color:var(--muted)">${c.note}</span>`).join(' &nbsp;·&nbsp; ')}</p></div>`;
   const shots=C.shots;
-  const pass=`<div class="box"><h3>Pour Pass</h3><p>${d.memberships.map(m=>`${m.name} <b>${money(m.price)}</b>/${m.per} — ${m.note}`).join('<br>')}</p></div>`;
+  const pass=`<div class="box"><h3>Pour Points</h3><p>1 point per $1 · 100 points = a free 16 oz smoothie</p></div>`;
   const sal=C.salads, wp=C['wraps-paninis'], bb=C['bowls-breakfast'];
   const prot=`<div class="box"><h3>Add protein</h3><p>${sal.proteins.map(p=>`${p.name} <b>+${money(p.price)}</b>`).join(' · ')}</p></div>`;
   const shotsBox=`<div class="box"><h3>${shots.title} · ${shots.note}</h3><p>${shots.items.map(i=>`<b style="color:var(--ink-2)">${i.name}</b> <span style="color:var(--muted)">${i.ingredients.join(', ')}</span>`).join('<br>')}</p></div>`;
