@@ -113,6 +113,9 @@ if (!idx.includes('application/ld+json')) {
 const page = ({ title, desc, url, body, schema }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag, same as the home page -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PRDTDW6F"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>

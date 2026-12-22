@@ -1434,10 +1434,10 @@
                 <p class="ev-feat-desc">{{ featEvent.desc }}</p>
                 <div class="ev-feat-actions">
                   <button onClick="{{ featEvent.rsvpFn }}" class="tap hm-btn" style="background:{{ featEvent.rsvpBg }};color:{{ featEvent.rsvpFg }};">{{ featEvent.rsvpLabel }}</button>
-                  <a href="{{ featEvent.gcal }}" target="_blank" rel="noopener" class="tap hm-btn ev-btn-glass">Add to calendar</a>
+                  <button onClick="{{ featEvent.gcalFn }}" class="tap hm-btn ev-btn-glass">Add to calendar</button>
                   <button onClick="{{ featEvent.shareFn }}" class="tap hm-btn ev-btn-glass">Share</button>
                 </div>
-                <sc-if value="{{ featEvent.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ featEvent.link }}" target="_blank" rel="noopener" class="ev-feat-link">Tickets &amp; details →</a></sc-if>
+                <sc-if value="{{ featEvent.hasLink }}" hint-placeholder-val="{{ false }}"><button onClick="{{ featEvent.linkFn }}" class="ev-feat-link" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;margin-top:12px;font-weight:800;font-size:13px">Tickets &amp; details →</button></sc-if>
                 <div class="ev-feat-going">{{ featEvent.goingLabel }}</div>
               </div>
             </div>
@@ -3615,7 +3615,7 @@ class Component extends DCLogic {
             rsvpLabel: ev.rsvpd ? "You're going ✓" : (S.signedIn ? "I'm going" : 'RSVP — free'), rsvpShort: ev.rsvpd ? 'Going ✓' : 'RSVP',
             rsvpBg: ev.rsvpd ? 'rgba(255,255,255,.25)' : '#fff', rsvpFg: ev.rsvpd ? '#fff' : K.ink,
             hasGoing: going > 0, goingLabel: going ? (going === 1 ? '1 person going' : going + ' people going') : 'Be the first to RSVP',
-            hasLink: !!ev.link, gcal, rsvpFn: () => this.rsvpEvent(ev.id),
+            hasLink: !!ev.link, gcal, gcalFn: () => window.open(gcal, '_blank', 'noopener'), linkFn: () => window.open(ev.link, '_blank', 'noopener'), rsvpFn: () => this.rsvpEvent(ev.id),
             shareFn: () => { const url = location.origin + '/#/events'; const text = ev.title + ' at Pour Decisions — ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + (ev.time ? ' · ' + ev.time : ''); if (navigator.share) navigator.share({ title: ev.title, text, url }).catch(() => {}); else { try { navigator.clipboard.writeText(text + ' ' + url); } catch(e) {} } } };
         };
         const up = (S.events || []).filter(e => e.date >= today).sort((a, b) => a.date < b.date ? -1 : 1).map(decorate);
