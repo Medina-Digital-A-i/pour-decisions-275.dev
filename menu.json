@@ -339,6 +339,7 @@
       "items": [
         {
           "id": "innerg-elevator",
+          "photo": "assets/photos/real/juice-bottle-carrot.jpg",
           "name": "InnerG Elevator",
           "ingredients": [
             "orange",
@@ -351,6 +352,7 @@
         },
         {
           "id": "sober-up",
+          "photo": "assets/photos/items/sober-up.jpg",
           "name": "Sober Up",
           "ingredients": [
             "apple",
@@ -367,6 +369,7 @@
         },
         {
           "id": "ase",
+          "photo": "assets/photos/items/ase.jpg",
           "name": "Ase",
           "ingredients": [
             "pineapple",
@@ -419,6 +422,7 @@
         },
         {
           "id": "sunday-brunch",
+          "photo": "assets/photos/items/sunday-brunch.jpg",
           "name": "Sunday Brunch",
           "ingredients": [
             "watermelon",
@@ -430,6 +434,7 @@
         },
         {
           "id": "watermelon-lemon",
+          "photo": "assets/photos/items/watermelon-lemon.jpg",
           "name": "Watermelon Lemon",
           "ingredients": [
             "watermelon",
@@ -440,6 +445,7 @@
         },
         {
           "id": "on-the-rocks",
+          "photo": "assets/photos/real/juice-bottle-watermelon.jpg",
           "name": "On the Rocks",
           "ingredients": [
             "watermelon",
@@ -453,6 +459,7 @@
         },
         {
           "id": "clean-slate",
+          "photo": "assets/photos/items/clean-slate.jpg",
           "name": "Clean Slate",
           "ingredients": [
             "celery",
