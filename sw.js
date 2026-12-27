@@ -2,7 +2,7 @@
    v1.1 · stale-while-revalidate for shell, cache-first for assets,
    offline fallback to offline.html, network-only for cross-origin POSTs. */
 
-const VERSION = 'pd-v3.9.65';
+const VERSION = 'pd-v3.10.2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -21,6 +21,7 @@ const SHELL_ASSETS = [
   './assets/icon-512.png',
   './assets/icon-maskable-192.png',
   './assets/icon-maskable-512.png',
+  './assets/logo-v3-512.png',
   './assets/logo-icon-256.png',
   './assets/logo-icon-512.png',
   './assets/logo-icon.svg',

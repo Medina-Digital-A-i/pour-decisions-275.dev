@@ -105,7 +105,7 @@ if (!idx.includes('application/ld+json')) {
   const homeTitle = 'Pour Decisions Juice Bar | Cold-Pressed Juice & Smoothies in Albany, NY';
   idx = idx.replace(/<title>[^<]*<\/title>/, `<title>${esc(homeTitle)}</title>\n${headTags(homeTitle, HOME_DESC, SITE + '/')}\n${ld(business)}`);
   // Plain links so crawlers find the static pages (the app's own nav is JavaScript)
-  idx = idx.replace('<div class="hm-legal">', '<div class="hm-legal"><a href="menu.html">Full menu</a> · <a href="faq.html">FAQ</a> · ');
+  idx = idx.replace('<div class="hm-legal">', '<div class="hm-legal"><a href="menu.html">Full menu</a> · <a href="catering.html">Catering</a> · <a href="faq.html">FAQ</a> · ');
   fs.writeFileSync(idxPath, idx);
 }
 
@@ -133,9 +133,9 @@ ${schema ? ld(schema) : ''}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
 a{color:var(--blue)}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.top{background:var(--blue);color:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
-header.top img{height:44px;width:auto;display:block}
+header.top{background:#0B4743;color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px}
+header.top img{width:120px;height:auto;display:block}
 header.top nav a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;margin-left:16px}
 .hero{padding:36px 0 8px}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--orange);margin:0}
@@ -170,8 +170,8 @@ footer .nap{font-weight:800;color:#fff}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a href="/" aria-label="Pour Decisions home"><img src="/assets/logo-white-256.png" alt="Pour Decisions Juice Bar logo" width="88" height="44"></a>
-<nav><a href="/menu.html">Menu</a><a href="/faq.html">FAQ</a><a href="${ORDER}">Order</a></nav>
+<a href="/" aria-label="Pour Decisions home"><img src="/assets/logo-v3-512.png" alt="Pour Decisions Juice Bar" width="1024" height="613"></a>
+<nav><a href="/menu.html">Menu</a><a href="/catering.html">Catering</a><a href="${ORDER}">Order</a></nav>
 </div></header>
 <main class="wrap">
 ${body}
@@ -181,7 +181,7 @@ ${body}
 <div>${STREET}, ${CITY}, ${STATE} ${ZIP} (Loudon Plaza, free parking)</div>
 <div><a href="tel:${PHONE_E164}">${PHONE}</a> · <a href="mailto:${B.email}">${B.email}</a> · <a href="${IG}">Instagram @${B.instagram}</a></div>
 <div>${hourGroups.map((g) => `${g.label} ${g.text}`).join(' · ')}</div>
-<div style="margin-top:10px"><a href="/">Home</a> · <a href="/menu.html">Menu</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
+<div style="margin-top:10px"><a href="/">Home</a> · <a href="/menu.html">Menu</a> · <a href="/catering.html">Catering</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div>
 </div></footer>
 </body>
 </html>
@@ -259,7 +259,7 @@ const faqs = [
   ['Can I rent Pour Decisions for a party or event?',
    `Yes. Our lounge is available for birthdays, baby and bridal showers, team meetings, workshops and pop-ups, for up to 30 guests. You can book the room on its own, or add a live juice and smoothie bar where we pour for your guests while you run the party. Outside cake is welcome. Parking is free in Loudon Plaza, which makes it easy for guests. To check a date and get pricing for your event, call or text ${PHONE}, email ${B.email}, or send us a message on Instagram @${B.instagram}. Tell us the date, the time and how many people you expect, and an owner will get back to you.`],
   ['Do you cater lunch for offices, hospitals and schools?',
-   `Yes. We built office and crew packs for teams around Albany: offices, hospital units, schools, fire, police and EMS. ${box.length ? `Lunch boxes start at ${money(Math.min(...box.map((b) => b.price)))} and come with a cold-pressed juice bottle${off.box_min ? `, minimum ${off.box_min}` : ''}. ` : ''}${(off && off.items || []).slice(0, 3).map((p) => `${p.name} is ${money(p.price)}${p.per ? ' a ' + p.per : ''}`).join('; ')}. Order lunch boxes by 10:30 AM for noon; for 15 or more people, give us 24 hours. We also offer a weekly Office Fridge Drop of cold-pressed bottles. Call or text ${PHONE} to set it up. Anyone with a work badge gets 10% off every day. Everything is made fresh that morning, packed and labeled by name so your team can grab and go.`],
+   `Yes. <a href="/catering.html">Catering packages</a> start at ${money(Math.min(...M.catering.packages.filter((p) => p.price).map((p) => p.price)))} per person for groups of 10 or more. We also have office and crew packs for offices, hospital units, schools, fire, police and EMS. ${box.length ? `Lunch boxes start at ${money(Math.min(...box.map((b) => b.price)))} and come with a cold-pressed juice bottle${off.box_min ? `, minimum ${off.box_min}` : ''}. ` : ''}${(off && off.items || []).slice(0, 3).map((p) => `${p.name} is ${money(p.price)}${p.per ? ' a ' + p.per : ''}`).join('; ')}. Order lunch boxes by 10:30 AM for noon; for 15 or more people, give us 24 hours. We also offer a weekly Office Fridge Drop of cold-pressed bottles. Call or text ${PHONE} to set it up. Anyone with a work badge gets 10% off every day. Everything is made fresh that morning, packed and labeled by name so your team can grab and go.`],
   ['Is there a discount for nurses, teachers and first responders?',
    `Yes. The Work Badge discount is 10% off every day for hospital staff, teachers, fire, police, EMS, state employees and office workers. Just show any work ID at the counter. It is our way of taking care of the people who keep Albany running. If you come in often, join Pour Points, our free rewards program: you earn ${(M.rewards && M.rewards.points_per_dollar) || 1} point for every $1, in the shop or in our app, and 100 points gets you a free 16 oz smoothie. Give your phone number at the register so your points count. Ask at the counter and we will set you up in under a minute.`],
   ['What does cold-pressed juice mean?',
@@ -274,6 +274,22 @@ fs.writeFileSync(path.join(out, 'faq.html'), page({
   body: `<div class="hero"><p class="eyebrow">Questions · Albany, NY</p><h1>Straight answers.</h1>
 <p class="lede">Hours, prices, parking, delivery, cleanses, office orders and the event space. Anything else, call or text ${PHONE}.</p>${ctas}</div>
 <section class="faq">${faqs.map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join('\n')}</section>`,
+}));
+
+// ---------- 3b) catering.html (menu.json → catering) ----------
+const CT = M.catering;
+const ctPrice = (p) => p.flat ? `${money(p.flat)} for ${p.serves}` : `${money(p.price)} per person`;
+fs.writeFileSync(path.join(out, 'catering.html'), page({
+  title: 'Catering in Albany, NY: Office & Hospital Lunch | Pour Decisions',
+  desc: `Healthy catering in Albany for hospital units, offices and schools. Rice bowls, wraps, salads, smoothies and cold-pressed juice from ${money(Math.min(...CT.packages.filter((p) => p.price).map((p) => p.price)))} per person.`,
+  url: SITE + '/catering.html',
+  schema: { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Catering', name: NAME + ' catering', provider: { '@id': SITE + '/#business' }, areaServed: 'Albany, NY',
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Catering packages', itemListElement: CT.packages.map((p) => ({ '@type': 'Offer', name: p.name, description: p.includes.join('. '), price: (p.flat || p.price).toFixed(2), priceCurrency: 'USD', ...(p.flat ? {} : { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price.toFixed(2), priceCurrency: 'USD', unitText: 'person' } }) })) } },
+  body: `<div class="hero"><h1>Catering in Albany that people actually want to eat.</h1>
+<p class="lede">${esc(CT.note)}</p><div class="ctas"><a class="btn btn-main" href="/#/catering">Price it for your group</a><a class="btn btn-alt" href="tel:${PHONE_E164}">Call ${PHONE}</a></div></div>
+<section><h2>Packages</h2><ul class="items">${CT.packages.map((p) => `<li class="item has-photo"><img src="/${esc(p.photo)}" alt="${esc(p.name)} catering from Pour Decisions, Albany" width="900" height="675" loading="lazy"><h3>${esc(p.name)}<span>${ctPrice(p)}</span></h3><p>${esc(p.for)}. ${p.flat ? '' : p.min + ' people minimum.'}</p><p>${esc(p.includes.join('. '))}.${p.extra ? ' ' + esc(p.extra) + '.' : ''}</p></li>`).join('')}</ul></section>
+<section><h2>${esc(CT.boxes.title)}</h2><p>${esc(CT.boxes.text)}</p></section>
+<section><h2>How it works</h2><ol>${CT.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p>${esc(CT.allergens)}</p></section>`,
 }));
 
 // ---------- 4) llms.txt ----------
@@ -300,6 +316,7 @@ fs.writeFileSync(path.join(out, 'llms.txt'), `# ${NAME}
 
 ## Pages
 - [Menu with prices](${SITE}/menu.html): every item, ingredients and price
+- [Catering](${SITE}/catering.html): ${M.catering.packages.map((p) => `${p.name} ${ctPrice(p)}`).join(', ')}
 - [FAQ](${SITE}/faq.html): hours, parking, delivery, cleanses, office lunch, event space
 - [Home / order app](${SITE}/)
 `);
@@ -310,6 +327,7 @@ fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="U
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>${SITE}/menu.html</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>${SITE}/catering.html</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>${SITE}/faq.html</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>${SITE}/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>${SITE}/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>

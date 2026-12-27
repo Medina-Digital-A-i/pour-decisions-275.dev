@@ -87,7 +87,8 @@
             "agave"
           ],
           "tag": "classic",
-          "size": "smoothie"
+          "size": "smoothie",
+          "photo": "assets/photos/items/the-regular.jpg"
         },
         {
           "id": "happy-hour",
@@ -100,11 +101,11 @@
           ],
           "tag": "tropical",
           "size": "smoothie",
-          "photo": "assets/photos/real/smoothie-happy-hour.jpg"
+          "photo": "assets/photos/items/happy-hour.jpg"
         },
         {
           "id": "green-light",
-          "photo": "assets/photos/real/smoothie-cup-table.jpg",
+          "photo": "assets/photos/items/green-light.jpg",
           "name": "Green Light",
           "ingredients": [
             "spinach",
@@ -129,7 +130,7 @@
           ],
           "tag": "antioxidant",
           "size": "smoothie",
-          "photo": "assets/photos/real/smoothie-nightcap.jpg"
+          "photo": "assets/photos/items/nightcap.jpg"
         },
         {
           "id": "designated-driver",
@@ -141,11 +142,12 @@
             "coconut water"
           ],
           "tag": "piña colada, no rum",
-          "size": "smoothie"
+          "size": "smoothie",
+          "photo": "assets/photos/items/designated-driver.jpg"
         },
         {
           "id": "last-call",
-          "photo": "assets/photos/real/pitaya-smoothies.jpg",
+          "photo": "assets/photos/items/last-call.jpg",
           "name": "Last Call",
           "ingredients": [
             "pitaya",
@@ -180,7 +182,8 @@
             "almond milk"
           ],
           "tag": "protein",
-          "size": "smoothie_protein"
+          "size": "smoothie_protein",
+          "photo": "assets/photos/items/liquid-courage.jpg"
         },
         {
           "id": "open-tab",
@@ -194,7 +197,7 @@
           ],
           "tag": "PB&J",
           "size": "smoothie_protein",
-          "photo": "assets/photos/real/smoothie-open-tab.jpg"
+          "photo": "assets/photos/items/open-tab.jpg"
         },
         {
           "id": "morning-shift",
@@ -207,7 +210,8 @@
             "oat milk"
           ],
           "tag": "coffee",
-          "size": "smoothie_protein"
+          "size": "smoothie_protein",
+          "photo": "assets/photos/items/morning-shift.jpg"
         }
       ],
       "addons": [
@@ -279,7 +283,8 @@
             "almond milk"
           ],
           "tag": "post-workout",
-          "size": "meal"
+          "size": "meal",
+          "photo": "assets/photos/items/heavy-pour.jpg"
         },
         {
           "id": "early-bird",
@@ -297,7 +302,6 @@
         },
         {
           "id": "green-room",
-          "photo": "assets/photos/real/smoothie-cup-hand.jpg",
           "name": "Green Room",
           "ingredients": [
             "oats",
@@ -348,7 +352,7 @@
         },
         {
           "id": "sober-up",
-          "photo": "assets/photos/real/juice-bottle-green.jpg",
+          "photo": "assets/photos/items/sober-up.jpg",
           "name": "Sober Up",
           "ingredients": [
             "apple",
@@ -377,7 +381,7 @@
         },
         {
           "id": "red-eye",
-          "photo": "assets/photos/real/beet-juice-bottle.jpg",
+          "photo": "assets/photos/items/red-eye.jpg",
           "name": "Red Eye",
           "ingredients": [
             "beet",
@@ -398,7 +402,8 @@
             "ginger"
           ],
           "tag": "energy",
-          "size": "juice"
+          "size": "juice",
+          "photo": "assets/photos/items/hair-of-the-dog.jpg"
         },
         {
           "id": "skinny-dip",
@@ -502,7 +507,8 @@
             "cayenne"
           ],
           "tag": "the ginger shot",
-          "size": "shot"
+          "size": "shot",
+          "photo": "assets/photos/items/double-shot.jpg"
         },
         {
           "id": "golden-hour",
@@ -571,7 +577,7 @@
             "shrimp": 16,
             "salmon": 19
           },
-          "photo": "assets/photos/menu/caesar.jpg"
+          "photo": "assets/photos/items/caesar.jpg"
         },
         {
           "id": "kale",
@@ -609,7 +615,8 @@
             "tuna": 18,
             "shrimp": 18,
             "salmon": 21
-          }
+          },
+          "photo": "assets/photos/items/spinach.jpg"
         },
         {
           "id": "cucumber-crunch",
@@ -632,7 +639,8 @@
             "tuna": 18,
             "shrimp": 18,
             "salmon": 21
-          }
+          },
+          "photo": "assets/photos/items/cucumber-crunch.jpg"
         },
         {
           "id": "southwest-black-bean",
@@ -655,7 +663,7 @@
             "shrimp": 17.5,
             "salmon": 20.5
           },
-          "photo": "assets/photos/menu/southwest-black-bean.jpg"
+          "photo": "assets/photos/items/southwest-black-bean.jpg"
         },
         {
           "id": "apple-walnut-cranberry",
@@ -677,7 +685,7 @@
             "shrimp": 17.5,
             "salmon": 20.5
           },
-          "photo": "assets/photos/menu/apple-walnut-cranberry.jpg"
+          "photo": "assets/photos/items/apple-walnut-cranberry.jpg"
         }
       ],
       "proteins": [
@@ -731,7 +739,8 @@
             "mixed greens",
             "tomato"
           ],
-          "price": 12
+          "price": 12,
+          "photo": "assets/photos/items/chicken-salad-wrap.jpg"
         },
         {
           "id": "tuna-wrap",
@@ -758,7 +767,8 @@
             "cilantro",
             "chipotle-lime"
           ],
-          "price": 13.5
+          "price": 13.5,
+          "photo": "assets/photos/items/shrimp-burrito.jpg"
         },
         {
           "id": "salmon-burrito",
@@ -775,7 +785,7 @@
             "chipotle-lime"
           ],
           "price": 14.5,
-          "photo": "assets/photos/menu/salmon-burrito.jpg"
+          "photo": "assets/photos/items/salmon-burrito.jpg"
         }
       ]
     },
@@ -795,7 +805,7 @@
             "garlic sauce"
           ],
           "price": 13.5,
-          "photo": "assets/photos/real/chicken-bowl-black-beans.jpg"
+          "photo": "assets/photos/items/grilled-chicken-rice-bowl.jpg"
         },
         {
           "id": "shrimp-rice-bowl",
@@ -808,7 +818,7 @@
             "garlic sauce"
           ],
           "price": 14.5,
-          "photo": "assets/photos/menu/shrimp-rice-bowl.jpg"
+          "photo": "assets/photos/items/shrimp-rice-bowl.jpg"
         },
         {
           "id": "salmon-rice-bowl",
@@ -821,7 +831,7 @@
             "garlic sauce"
           ],
           "price": 16.5,
-          "photo": "assets/photos/real/salmon-rice-bowl-yellow-rice.jpg"
+          "photo": "assets/photos/items/salmon-rice-bowl.jpg"
         }
       ]
     },
@@ -845,7 +855,7 @@
           ],
           "tag": "hot",
           "price": 4,
-          "photo": "assets/photos/real/beef-patty-coco-bread.jpg"
+          "photo": "assets/photos/items/jamaican-beef-patty.jpg"
         }
       ]
     },
@@ -860,7 +870,8 @@
           "ingredients": [
             "any of our cold-pressed juices, bottled and capped"
           ],
-          "price": 8
+          "price": 8,
+          "photo": "assets/photos/items/pressed-juice-bottle.jpg"
         },
         {
           "id": "sea-moss-bottle",
@@ -869,7 +880,7 @@
             "16 oz bottle"
           ],
           "price": 20,
-          "photo": "assets/photos/menu/sea-moss-bottle.jpg"
+          "photo": "assets/photos/items/sea-moss-bottle.jpg"
         },
         {
           "id": "bottled-water",
@@ -1665,6 +1676,105 @@
         "cost": 100
       }
     ]
+  },
+  "catering": {
+    "title": "Catering",
+    "note": "For hospital units, offices, schools and events around Albany. Prices are per person unless it says otherwise, before tax. Give us 24 hours, or 48 hours for 40 people or more.",
+    "min_headcount": 10,
+    "default_headcount": 20,
+    "max_headcount": 150,
+    "packages": [
+      {
+        "id": "early-shift",
+        "name": "The Early Shift",
+        "for": "Morning huddles and shift change",
+        "price": 14,
+        "min": 10,
+        "photo": "assets/photos/items/heavy-pour.jpg",
+        "includes": [
+          "A 16 oz smoothie, protein smoothie or Protein & Oats for everyone",
+          "A 2 oz wellness shot each"
+        ]
+      },
+      {
+        "id": "break-room-spread",
+        "name": "The Break Room Spread",
+        "for": "Lunch people can graze on",
+        "price": 19.5,
+        "min": 10,
+        "popular": true,
+        "photo": "assets/photos/items/southwest-black-bean.jpg",
+        "includes": [
+          "Wraps cut in half: grilled chicken, chicken salad and tuna, one whole wrap per person",
+          "Big shared salads, your pick",
+          "A pressed juice bottle each"
+        ]
+      },
+      {
+        "id": "bowl-bar",
+        "name": "The Bowl Bar",
+        "for": "A hot lunch they build themselves",
+        "price": 20,
+        "min": 10,
+        "photo": "assets/photos/items/shrimp-rice-bowl.jpg",
+        "includes": [
+          "Grilled chicken and shrimp",
+          "Yellow rice, black beans, salad and garlic sauce",
+          "A pressed juice bottle each"
+        ],
+        "extra": "Optional: wild-caught salmon, +$3 per person"
+      },
+      {
+        "id": "patty-run",
+        "name": "The Patty Run",
+        "for": "Big crews on a budget",
+        "price": 12.5,
+        "min": 10,
+        "photo": "assets/photos/items/jamaican-beef-patty.jpg",
+        "includes": [
+          "A hot Jamaican beef patty in coco bread",
+          "A pressed juice bottle each"
+        ]
+      },
+      {
+        "id": "full-house",
+        "name": "The Full House",
+        "for": "Staff appreciation and events",
+        "price": 32,
+        "min": 20,
+        "photo": "assets/photos/items/grilled-chicken-rice-bowl.jpg",
+        "includes": [
+          "The whole Bowl Bar",
+          "Half a wrap each",
+          "Big shared salads",
+          "A pressed juice bottle and a wellness shot each"
+        ]
+      },
+      {
+        "id": "floor-round",
+        "name": "The Floor Round",
+        "for": "A thank-you for the whole unit",
+        "flat": 265,
+        "serves": 24,
+        "min": 24,
+        "photo": "assets/photos/band-juice-packs.jpg",
+        "includes": [
+          "24 pressed juice bottles",
+          "24 wellness shots",
+          "Keeps in the break room fridge, so nights get theirs too"
+        ]
+      }
+    ],
+    "boxes": {
+      "title": "Rather have a box with a name on it?",
+      "text": "Lunch Box $17.50 or Big Lunch Box $21, each with a pressed juice bottle. Six or more, packed and labeled per person."
+    },
+    "steps": [
+      "Pick a package and a headcount, then send the form or call us.",
+      "We confirm the menu, the total and pickup or delivery with you before anything is made.",
+      "We make it that morning, label it and have it ready on time."
+    ],
+    "allergens": "Vegetarians are covered by the salads, smoothies and bean and rice bowls. Tell us about allergies when you order. Our kitchen handles peanuts, tree nuts, dairy, wheat, soy, sesame, egg, fish and shellfish."
   },
   "parked_categories": [
     {
