@@ -160,6 +160,7 @@
         },
         {
           "id": "malibu",
+          "photo": "assets/photos/items/malibu.jpg",
           "name": "Malibu",
           "ingredients": [
             "orange",
@@ -288,6 +289,7 @@
         },
         {
           "id": "early-bird",
+          "photo": "assets/photos/items/early-bird.jpg",
           "name": "Early Bird",
           "ingredients": [
             "oats",
@@ -489,6 +491,7 @@
       "items": [
         {
           "id": "flu-shot",
+          "photo": "assets/photos/items/flu-shot.jpg",
           "name": "Flu Shot",
           "ingredients": [
             "orange",
@@ -516,6 +519,7 @@
         },
         {
           "id": "golden-hour",
+          "photo": "assets/photos/items/golden-hour.jpg",
           "name": "Golden Hour",
           "ingredients": [
             "turmeric",
