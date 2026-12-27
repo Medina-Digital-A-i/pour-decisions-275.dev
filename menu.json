@@ -339,7 +339,6 @@
       "items": [
         {
           "id": "innerg-elevator",
-          "photo": "assets/photos/real/juice-bottle-carrot.jpg",
           "name": "InnerG Elevator",
           "ingredients": [
             "orange",
@@ -352,7 +351,6 @@
         },
         {
           "id": "sober-up",
-          "photo": "assets/photos/items/sober-up.jpg",
           "name": "Sober Up",
           "ingredients": [
             "apple",
@@ -442,7 +440,6 @@
         },
         {
           "id": "on-the-rocks",
-          "photo": "assets/photos/real/juice-bottle-watermelon.jpg",
           "name": "On the Rocks",
           "ingredients": [
             "watermelon",
