@@ -86,7 +86,7 @@ const business = {
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 // ---------- 1) home <head> ----------
-const HOME_DESC = `Cold-pressed juice, smoothies and wellness shots in Albany, NY. Salads, wraps, juice cleanses and office packs. ${STREET}, Loudon Plaza. Free parking. Order online.`;
+const HOME_DESC = `Cold-pressed juice, smoothies, wellness shots, salads and wraps in Albany, NY. ${STREET}, Loudon Plaza. Free parking. Order online.`;
 const headTags = (title, desc, url, img = SITE + '/assets/og-image.png') => [
   `<meta name="description" content="${esc(desc)}">`,
   `<link rel="canonical" href="${url}">`,
@@ -102,7 +102,7 @@ const headTags = (title, desc, url, img = SITE + '/assets/og-image.png') => [
 const idxPath = path.join(out, 'index.html');
 let idx = fs.readFileSync(idxPath, 'utf8');
 if (!idx.includes('application/ld+json')) {
-  const homeTitle = 'Pour Decisions Juice Bar | Cold-Pressed Juice & Smoothies in Albany, NY';
+  const homeTitle = 'Juice Bar & Smoothies in Albany, NY | Pour Decisions';
   idx = idx.replace(/<title>[^<]*<\/title>/, `<title>${esc(homeTitle)}</title>\n${headTags(homeTitle, HOME_DESC, SITE + '/')}\n${ld(business)}`);
   // Plain links so crawlers find the static pages (the app's own nav is JavaScript)
   idx = idx.replace('<div class="hm-legal">', '<div class="hm-legal"><a href="menu.html">Full menu</a> · <a href="catering.html">Catering</a> · <a href="faq.html">FAQ</a> · ');
@@ -228,7 +228,7 @@ const menuSchema = { '@context': 'https://schema.org', '@type': 'Menu', '@id': S
 const juice = cat('juices'), smoothie = cat('smoothies'), shot = cat('shots');
 fs.writeFileSync(path.join(out, 'menu.html'), page({
   title: 'Menu & Prices | Pour Decisions Juice Bar, Albany NY',
-  desc: `Full menu with prices: cold-pressed juices and smoothies ${sizeLine('juice')}, wellness shots ${sizeLine('shot')}, protein & oats, salads, wraps, rice bowls and juice cleanses. ${STREET}, Albany.`,
+  desc: `Menu with prices: cold-pressed juice, smoothies, wellness shots, salads, wraps, rice bowls and juice cleanses. ${STREET}, Albany, NY.`,
   url: SITE + '/menu.html',
   schema: menuSchema,
   body: `<div class="hero"><p class="eyebrow">Menu · Albany, NY</p><h1>Juice, smoothies and real food.</h1>
@@ -267,7 +267,7 @@ const faqs = [
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') } })) };
 fs.writeFileSync(path.join(out, 'faq.html'), page({
-  title: 'FAQ: Hours, Prices, Parking, Delivery | Pour Decisions Juice Bar Albany',
+  title: 'Hours, Parking & Delivery FAQ | Pour Decisions, Albany NY',
   desc: `Hours, prices, free parking, delivery, juice cleanses, office lunch and event space at Pour Decisions Juice Bar, ${STREET}, Albany, NY.`,
   url: SITE + '/faq.html',
   schema: faqSchema,
@@ -329,8 +329,6 @@ fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="U
   <url><loc>${SITE}/menu.html</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>${SITE}/catering.html</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>${SITE}/faq.html</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>${SITE}/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>${SITE}/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
 `);
 
