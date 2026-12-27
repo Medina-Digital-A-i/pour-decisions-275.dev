@@ -304,6 +304,7 @@
         },
         {
           "id": "green-room",
+          "photo": "assets/photos/items/green-room.jpg",
           "name": "Green Room",
           "ingredients": [
             "oats",
@@ -319,6 +320,7 @@
         },
         {
           "id": "carrot-cake",
+          "photo": "assets/photos/items/carrot-cake.jpg",
           "name": "Carrot Cake",
           "ingredients": [
             "oats",
@@ -533,6 +535,7 @@
         },
         {
           "id": "the-bouncer",
+          "photo": "assets/photos/items/the-bouncer.jpg",
           "name": "The Bouncer",
           "ingredients": [
             "sea moss",
@@ -892,6 +895,7 @@
         },
         {
           "id": "bottled-water",
+          "photo": "assets/photos/items/bottled-water.jpg",
           "name": "Bottled Water",
           "ingredients": [],
           "price": 2
