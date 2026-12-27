@@ -22,7 +22,7 @@ export async function listRequests(st = reqStore()) {
 // Validates and saves a request, then alerts the owners (email + text when configured).
 // Returns {request} or {error}.
 export async function createRequest(input, { origin, source = 'site' } = {}) {
-  const kind = input.kind === 'callback' ? 'callback' : 'venue';
+  const kind = ['callback', 'catering'].includes(input.kind) ? input.kind : 'venue';
   const r = {
     id: Date.now() * 1000 + Math.floor(Math.random() * 1000), kind, status: 'new', source,
     created: new Date().toISOString(),
@@ -38,24 +38,30 @@ export async function createRequest(input, { origin, source = 'site' } = {}) {
     r.date = clip(input.date, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return { error: 'The date should look like YYYY-MM-DD.' };
     if (r.date < today()) return { error: 'That date has already passed.' };
-    r.block = BLOCKS[input.block] ? input.block : 'flexible';
+    if (kind === 'catering') { r.time = clip(input.time, 10); r.org = clip(input.org, 120); r.estimate = clip(input.estimate, 20); }
+    else r.block = BLOCKS[input.block] ? input.block : 'flexible';
     r.guests = clip(input.guests, 20); r.eventType = clip(input.eventType, 60); r.package = clip(input.package, 60);
   }
   const st = reqStore();
   await st.setJSON('req:' + r.id, r);
   const who = `${r.name}${r.phone ? ' · ' + r.phone : ''}${r.email ? ' · ' + r.email : ''}`;
-  const subject = kind === 'callback' ? `Call-back request: ${r.name}` : `Event space request: ${r.date} — ${r.name}`;
-  const text = kind === 'callback'
+  const cater = kind === 'catering';
+  const subject = cater ? `Catering request: ${r.date}, ${r.guests || '?'} people — ${r.org || r.name}` : kind === 'callback' ? `Call-back request: ${r.name}` : `Event space request: ${r.date} — ${r.name}`;
+  const text = cater
+    ? `${who}\n${r.org ? 'For: ' + r.org + '\n' : ''}Date: ${r.date}${r.time ? ' at ' + r.time : ''}\nPeople: ${r.guests || '—'} · Package: ${r.package || '—'}${r.estimate ? ' · about ' + r.estimate + ' before tax' : ''}\n${r.notes ? '\n' + r.notes + '\n' : ''}\nFrom: ${source}`
+    : kind === 'callback'
     ? `${who}\nAbout: ${r.topic || '—'}\nBest time: ${r.bestTime || 'any'}\n${r.notes ? '\n' + r.notes + '\n' : ''}\nFrom: ${source}`
     : `${who}\nDate: ${r.date} · ${BLOCKS[r.block]}\nGuests: ${r.guests || '—'} · Type: ${r.eventType || '—'} · Package: ${r.package || '—'}\n${r.notes ? '\n' + r.notes + '\n' : ''}\nFrom: ${source}`;
   const dash = `${process.env.URL || origin || ''}/admin.html#requests`;
   await Promise.allSettled([
     notifyOwners({ origin, subject, text: text + `\n\nDashboard: ${dash}` }),
-    textOwners(kind === 'callback' ? `Pour Decisions: call back ${r.name} ${r.phone}${r.topic ? ' — ' + r.topic : ''}` : `Pour Decisions: space request ${r.date} ${BLOCKS[r.block]} — ${r.name} ${r.phone || r.email}`),
+    textOwners(cater ? `Pour Decisions: CATERING ${r.date}${r.time ? ' ' + r.time : ''}, ${r.guests} people, ${r.package} — ${r.name} ${r.phone || r.email}` : kind === 'callback' ? `Pour Decisions: call back ${r.name} ${r.phone}${r.topic ? ' — ' + r.topic : ''}` : `Pour Decisions: space request ${r.date} ${BLOCKS[r.block]} — ${r.name} ${r.phone || r.email}`),
     // let the customer know it landed (email via the shop Gmail, text via Twilio — each only when configured)
     kind === 'venue' && r.email ? emailCustomer({ to: r.email, subject: 'We got your Pour Decisions event request',
       text: `Hi ${r.name.split(' ')[0]},\n\nThanks for asking about the space for ${r.date} (${BLOCKS[r.block]}). We'll get back to you with availability and a quote, usually within a day.\n\nQuestions? Call or text (838) 261-9233.\n\nPour Decisions\n359 Northern Blvd, Albany NY` }) : null,
-    r.phone ? sendSms(r.phone, kind === 'callback' ? `Pour Decisions: got it, ${r.name.split(' ')[0]} — we'll call you back during shop hours (Mon–Sat 8–5).` : `Pour Decisions: got your space request for ${r.date}. We'll reply with availability and a quote soon.`) : null,
+    cater && r.email ? emailCustomer({ to: r.email, subject: 'We got your Pour Decisions catering request',
+      text: `Hi ${r.name.split(' ')[0]},\n\nThanks for asking about catering for ${r.date}${r.guests ? ' (' + r.guests + ' people)' : ''}. We'll reply to confirm the menu, the total and pickup or delivery. Nothing is charged until you say yes.\n\nQuestions? Call or text (838) 261-9233.\n\nPour Decisions\n359 Northern Blvd, Albany NY` }) : null,
+    r.phone ? sendSms(r.phone, cater ? `Pour Decisions: got your catering request for ${r.date}. We'll reply to confirm the menu and total.` : kind === 'callback' ? `Pour Decisions: got it, ${r.name.split(' ')[0]} — we'll call you back during shop hours (Mon–Tue 8–5, Wed–Fri 8–8, Sat 10:30–5).` : `Pour Decisions: got your space request for ${r.date}. We'll reply with availability and a quote soon.`) : null,
   ]);
   return { request: r };
 }

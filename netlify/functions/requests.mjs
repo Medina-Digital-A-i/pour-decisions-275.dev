@@ -1,5 +1,5 @@
 // Public intake for event-space booking and call-back requests from the site's forms.
-// POST /api/requests {kind:'venue'|'callback', name, email?, phone?, date?, block?, guests?, eventType?, package?, topic?, bestTime?, notes?, company?}
+// POST /api/requests {kind:'venue'|'callback'|'catering', name, email?, phone?, date?, block?, guests?, eventType?, package?, topic?, bestTime?, notes?, org?, time?, estimate?, company?}
 // ("company" is a honeypot — real people never see it.) Saved for the owner dashboard and emailed/texted to the owners.
 import { createRequest } from './lib/requests.mjs';
 const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
