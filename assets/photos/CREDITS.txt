@@ -7,8 +7,3 @@ Live photos:
   assets/photos/space-*.jpg, hero-alt.jpg, pack-band.jpg, ingredients.jpg
 
 No stock photos. The old Pexels files were deleted Dec 13, 2026.
-
-items/bottled-water.jpg (cropped, two photos side by side; this composite is shared under CC BY-SA 4.0)
-  Saratoga bottle: "Saratoga pic nash.jpg" by Loafhouse, Wikimedia Commons, CC0
-  Essentia bottle: "Essentia Water bottle.jpg" by Cdan198, Wikimedia Commons, CC BY-SA 4.0
-  https://creativecommons.org/licenses/by-sa/4.0/

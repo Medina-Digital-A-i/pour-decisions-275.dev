@@ -895,7 +895,6 @@
         },
         {
           "id": "bottled-water",
-          "photo": "assets/photos/items/bottled-water.jpg",
           "name": "Bottled Water",
           "ingredients": [],
           "price": 2
