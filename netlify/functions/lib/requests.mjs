@@ -61,7 +61,7 @@ export async function createRequest(input, { origin, source = 'site' } = {}) {
       text: `Hi ${r.name.split(' ')[0]},\n\nThanks for asking about the space for ${r.date} (${BLOCKS[r.block]}). We'll get back to you with availability and a quote, usually within a day.\n\nQuestions? Call or text (838) 261-9233.\n\nPour Decisions\n359 Northern Blvd, Albany NY` }) : null,
     cater && r.email ? emailCustomer({ to: r.email, subject: 'We got your Pour Decisions catering request',
       text: `Hi ${r.name.split(' ')[0]},\n\nThanks for asking about catering for ${r.date}${r.guests ? ' (' + r.guests + ' people)' : ''}. We'll reply to confirm the menu, the total and pickup or delivery. Nothing is charged until you say yes.\n\nQuestions? Call or text (838) 261-9233.\n\nPour Decisions\n359 Northern Blvd, Albany NY` }) : null,
-    r.phone ? sendSms(r.phone, cater ? `Pour Decisions: got your catering request for ${r.date}. We'll reply to confirm the menu and total.` : kind === 'callback' ? `Pour Decisions: got it, ${r.name.split(' ')[0]} — we'll call you back during shop hours (Mon–Sat 8–5).` : `Pour Decisions: got your space request for ${r.date}. We'll reply with availability and a quote soon.`) : null,
+    r.phone ? sendSms(r.phone, cater ? `Pour Decisions: got your catering request for ${r.date}. We'll reply to confirm the menu and total.` : kind === 'callback' ? `Pour Decisions: got it, ${r.name.split(' ')[0]} — we'll call you back during shop hours (Mon–Tue 8–5, Wed–Fri 8–8, Sat 10:30–5).` : `Pour Decisions: got your space request for ${r.date}. We'll reply with availability and a quote soon.`) : null,
   ]);
   return { request: r };
 }

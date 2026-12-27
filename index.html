@@ -2485,7 +2485,7 @@ class Component extends DCLogic {
         lines: p.includes.concat(p.extra ? [p.extra] : []).map(t => ({ t })), total: this.fmt(x.total), basis: x.basis, cta: on ? 'Picked' : 'Get a quote',
         pick: () => { this.setState({ ctPick: p.id, ctSent: false, ctErr: '' }); setTimeout(() => this._jump('cq-ask'), 60); } }; }),
       ctBoxTitle: C.boxes.title, ctBoxText: C.boxes.text, ctSteps: C.steps.map(t => ({ t })), ctAllergens: C.allergens,
-      ctSummary: sel ? sel.name + ' for ' + q.n + ' people, about ' + this.fmt(q.total) + ' before tax' : n + ' people. Not sure which package? Send it anyway and we\u2019ll suggest one.',
+      ctSummary: sel ? sel.name + ' for ' + q.n + ' people, about ' + this.fmt(q.total) + ' before tax' : S.ctSent ? n + ' people. We\u2019ll suggest a package that fits.' : n + ' people. Not sure which package? Send it anyway and we\u2019ll suggest one.',
       ctOpen: !S.ctSent, ctSent: S.ctSent, ctErr: S.ctErr, ctSendLabel: S.ctBusy ? 'Sending…' : 'Send my request',
       ctName:S.ctName, ctPhone:S.ctPhone, ctEmail:S.ctEmail, ctOrg:S.ctOrg, ctDate:S.ctDate, ctTime:S.ctTime, ctNote:S.ctNote,
       ctMin: new Date().toLocaleDateString('en-CA'),
